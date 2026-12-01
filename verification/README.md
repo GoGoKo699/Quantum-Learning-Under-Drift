@@ -84,3 +84,16 @@ The figure fixes $`d=256`$ and uses $`L=\lfloor\min(d,1/r)\rfloor`$. It divides 
 ## Scope
 
 The full-dimensional identities are proved in the [science notes](../science/quantum_prediction.md) and [posterior proof](../science/haar_posterior.md). Finite checks cannot establish the asymptotic prediction bounds, construct a unitary design, or certify a hardware noise model. No hardware performance or approximate-design sampling experiment is inferred from these results.
+
+## One Bell pair and two past qutrits
+
+The [three-arrival comparison](../science/assisted_qutrit_prediction.md) has its own deterministic check. Install its additional dependencies and run it from the repository root.
+
+```sh
+python -m pip install -r verification/assisted_qutrit/requirements.txt
+python verification/assisted_qutrit/run_checks.py
+```
+
+The checker reproduces the fixed-age PPT primal and dual objectives exactly, the original coherent witness at fixed age and at persistence $`3/4`$, and the one-newer comparison. It checks the two-sector trace norms against exact symbolic spectra and the strong-SWAP formula. A symbolic affine majorant certifies the exact fixed-age hybrid optimum. The hybrid optimization also uses a certified interpolation remainder and rational eigenvalue brackets to enclose the optimum at five persistence values. The mixed-sector coherent and weak-SWAP witnesses use rational compression matrices, with eigenvalue signs checked by integer arithmetic. Floating-point candidates only propose the rational bounds and seeds. The script rejects any failed bound or strict comparison.
+
+The terminal certificates apply at the listed persistence values. The all-persistence average-score comparison comes from the analytic inequality in the science note.

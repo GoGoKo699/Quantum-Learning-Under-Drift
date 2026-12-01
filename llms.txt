@@ -14,6 +14,7 @@ For known d >= 2, 0 < r < 1, q = 1-r, optimal long-run expected accuracy above o
 - Inherited arbitrary-effect Haar posterior identity and optimal measure-training-first discrimination: science/haar_posterior.md.
 - Per-round genie domination, geometric age bound, matching fixed-basis cache, exact cache formula and finite horizon: science/classical_prediction.md.
 - Global SWAP instrument, exact recurrence, startup, universal quantum converse and pairwise comparison: science/quantum_prediction.md.
+- Three-arrival qutrit prediction with one Bell pair, fixed-age optimization, and causal deadline comparisons: science/assisted_qutrit_prediction.md. Its companion route is learning/WATROUS_BRIDGE.md#distributed-qutrit-prediction.
 - Strong moment norms, Pauli twirl, approximation transfer, age-tail truncation and polynomial hidden-source preparation: science/efficient_sources.md.
 - Logical gate/qubit accounting, instrument fidelity and global-versus-local noise: science/implementation_and_noise.md.
 - Correlation lifetime, examples, resource comparison and physical scope: science/interpretation.md.

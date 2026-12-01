@@ -21,6 +21,9 @@ All printed page numbers below refer to that draft. A PDF viewer counts eight pr
 | Retained measurement outputs | §2.3.2, equations (2.255)–(2.262) | 111–113 | [119–121](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=119) |
 | Binary decisions | §3.1.1; Theorem 3.4, equation (3.11) | 125–131; theorem 128 | [133–139](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=133); [theorem 136](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=136) |
 | Diamond norm | §3.3.2; Definition 3.43, equation (3.256) | 166–174; definition 170 | [174–182](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=174); [definition 178](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=178) |
+| Local operations and classical messages | §§6.1.2–6.1.3 | 324–338 | [332–346](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=332) |
+| Teleportation | §6.3.1, Scenario 6.46 | 359–370 | [367–378](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=367) |
+| Permutation-invariant operator algebra | §7.1.2 | 400–407 | [408–415](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=408) |
 | Symmetric powers | §7.1.1; Corollary 7.3 | 391–399; dimension 395 | [399–407](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=399); [dimension 403](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=403) |
 | Haar moments | §7.2.1; Lemma 7.24, equation (7.159) | 408–419; moment 416 | [416–427](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=416); [moment 424](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=424) |
 | Optional applications | §7.2.2 | 420–428 | [428–436](https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=428) |
@@ -232,6 +235,17 @@ The prediction advantage is $`y_t/4`$. Solving this recurrence gives the exact l
 
 At a fresh redraw, the entire past is independent of the new state, which limits even an unlimited quantum-memory learner. The resulting [quantum converse](../science/quantum_prediction.md#converse-for-arbitrary-quantum-memory) matches the construction up to a universal constant. A protocol using disjoint consecutive pairs already attains the same order; repeated recycling improves its constant. Thus the scaling claim rests on coherent comparison and the classical converse, rather than on a claim that indefinitely recycling one register is necessary.
 
+<a id="distributed-qutrit-prediction"></a>
+
+## A two-specimen memory with one shared Bell pair
+
+The [qutrit experiment](../science/assisted_qutrit_prediction.md) uses the same source and prediction deadlines with the past and present specimens at different laboratories. Use Watrous §§6.1.2–6.1.3 to identify the allowed one-way instruments, and §6.3.1 to teleport a two-dimensional output from Alice to Bob. The [sister project's window circuit](https://github.com/GoGoKo699/Entanglement-Assisted-Swap-Test/blob/main/science/ideal-measurement.md) gives the newer-only receiver. The two-specimen receivers allow the compression to depend on a measurement record or to act coherently on both past specimens.
+
+Apply the Haar moment formula from §7.2.1 to the three arrival times. For terminal discrimination, a refresh between the newer and current specimens makes both averaged label states identical on that branch. The other branches give a two-register comparison term and a three-register permutation expansion. Use §7.1.2 to organize the latter into the symmetric and antisymmetric sectors of Alice's pair.
+
+At the round-two deadline the SWAP instrument from [M24](MILESTONES.md#m24) produces a prediction and leaves a definite sector available for the final receiver. Its projectors preserve the fixed-age terminal hypotheses. Keeping the round-two outcome lets Bob adapt the terminal decision to the corresponding post-measurement state. Apply Holevo–Helstrom from §3.1.1 to each subnormalized state difference on Bob's side and add the branch contributions. This weights each outcome by its occurrence and recovers accuracy per supplied trial.
+
+
 <a id="source-and-noise"></a>
 
 ## What the source and noise extensions require
@@ -254,7 +268,7 @@ The conclusion in [M27](MILESTONES.md#m27) and [M30](MILESTONES.md#m30) concerns
 \beta_C=\Theta\!\left(\frac{q}{1+rd}\right),
 \qquad
 \beta_Q=\Theta(q),
-\qquad 0<r<1,\quad d\ge2.
+\qquad 0\lt r\lt 1,\quad d\ge2.
 ```
 
 The dimension $`d`$ competes with the typical number of still-relevant arrivals, of order $`1/r`$. When $`rd`$ is large, the matched bounds separate the two memory resources. When $`rd`$ is small, they give the same order and do not claim a quantum improvement in every numerical constant. The [model page](../science/model.md) states the supremum over allowed policies and the finite-horizon qualifications.

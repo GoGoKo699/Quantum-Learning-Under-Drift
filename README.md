@@ -14,7 +14,7 @@ Write $`d=2^n`$ and $`q=1-r`$. The optimal long-run expected accuracy above rand
 }
 ```
 
-The constants are uniform for $`d\ge2`$ and $`0<r<1`$. The classical-record learner may use arbitrary adaptive quantum measurements of each input and unlimited classical storage and computation. It retains no quantum information between arrivals. One retained $`n`$-qubit register suffices for the quantum scaling, while the quantum upper bound permits unlimited memory.
+The constants are uniform for $`d\ge2`$ and $`0\lt r\lt 1`$. The classical-record learner may use arbitrary adaptive quantum measurements of each input and unlimited classical storage and computation. It retains no quantum information between arrivals. One retained $`n`$-qubit register suffices for the quantum scaling, while the quantum upper bound permits unlimited memory.
 
 | Result | Meaning | Proof |
 |---|---|---|
@@ -23,11 +23,17 @@ The constants are uniform for $`d\ge2`$ and $`0<r<1`$. The classical-record lear
 | Explicit quantum algorithm | A retained-register SWAP measurement gives exact stationary advantage $`(1-1/d)q/[8(1+r)]`$. | [Quantum prediction](science/quantum_prediction.md) |
 | Efficient source | Finite-gate approximate designs preserve the matching scaling, with polynomial preparation for fixed or inverse-polynomial refresh rates. | [Source construction](science/efficient_sources.md) |
 
-At fixed $`0<r<1`$, the classical advantage is $`\Theta(2^{-n})`$ and the quantum advantage is constant. The crossover is set by $`rd`$: classical prediction needs a correlation lifetime comparable to the state-space dimension. This is an accuracy comparison on native quantum inputs. The explicit quantum protocol need not classify almost perfectly; at $`r=1/2`$ its accuracy approaches $`13/24\approx54.17\%`$.
+At fixed $`0\lt r\lt 1`$, the classical advantage is $`\Theta(2^{-n})`$ and the quantum advantage is constant. The crossover is set by $`rd`$: classical prediction needs a correlation lifetime comparable to the state-space dimension. This is an accuracy comparison on native quantum inputs. The explicit quantum protocol need not classify almost perfectly; at $`r=1/2`$ its accuracy approaches $`13/24\approx54.17\%`$.
 
 ![Quantum and classical prediction advantage across refresh rates](verification/frontier.svg)
 
 The figure fixes $`d=256`$ and divides each advantage by $`q=1-r`$. It shows the exact achieved SWAP advantage, an upper bound for every classical-record strategy, and the achieved cache advantage. The shaded interval contains the optimal classical advantage divided by $`q`$. The [verification account](verification/README.md#the-cache-calculation-used-in-the-figure) gives the finite-sum calculation and its scope.
+
+## Sister project
+
+In the distributed qutrit experiment, Alice gets two unlabeled past specimens and Bob gets the current specimen. Alice sends classical messages and the laboratories share one Bell pair. The score counts every trial. [Experiment and proof](science/assisted_qutrit_prediction.md) · [Entanglement-Assisted-Swap-Test](https://github.com/GoGoKo699/Entanglement-Assisted-Swap-Test)
+
+At fixed age two, the newer-only receiver has advantage $`1/16`$ over chance. Measuring the older specimen and retaining the newer one raises the optimum to $`(57+\sqrt{2539})/1440\approx0.07457534`$. A receiver that retains both coherently attains $`0.08005696`$. Under hidden refreshes, a coherent policy also achieves strictly higher three-round average accuracy than any older-measured receiver for every positive persistence probability. Every prediction is due before the next arrival.
 
 ## Read the science
 

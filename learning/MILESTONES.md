@@ -125,7 +125,7 @@ Dependencies refer only to earlier milestones. Each record identifies a scientif
 - **Understanding target:** One native specimen arrives, a label must be output before the next arrival, and no labels, refresh flags, circuit descriptions, or extra copies are provided. Conditioned on the hidden path and labels, the source emits a product state and cannot be affected by learner operations.
 - **Dependencies and story role:** [M02](#m02), [M03](#m03), [M12](#m12). This fixes the local prediction event from which the temporal argument is built.
 - **Conceptual connection:** A causal deadline distinguishes this task from postponing all decisions until a joint measurement of an entire dataset.
-- **Source pointers:** Watrous [§2.1.1][w-registers] and [§2.3.1][w-measurements] for register and outcome semantics; project [source and timing](../science/model.md#1-source-and-timing).
+- **Source pointers:** Watrous [§2.1.1][w-registers] and [§2.3.1][w-measurements] for register and outcome semantics; project [source and timing](../science/model.md#1-source-and-timing); project [three-round laboratory experiment](../science/assisted_qutrit_prediction.md).
 
 <a id="m14"></a>
 ### M14 — Cross-arrival memory as the operational resource
@@ -224,7 +224,7 @@ Dependencies refer only to earlier milestones. Each record identifies a scientif
 - **Understanding target:** The global projectors $`(I\pm S)/2`$ are implemented with a controlled register swap and ancilla readout. After the input is discarded, the nonselective memory becomes $`(\sigma+\rho)/2`$. Destructive readout or refinement into local swap measurements generally changes this retained-state channel.
 - **Dependencies and story role:** [M06](#m06), [M09](#m09), [M14](#m14). This specifies the constructive quantum operation at the instrument level.
 - **Conceptual connection:** Measurement backaction is part of the algorithm's information dynamics, rather than an implementation detail that can be omitted.
-- **Source pointers:** Watrous [§2.3.2, Eqs.2.255–2.262][w-instruments]; project [physical instrument](../science/quantum_prediction.md#a-physical-retained-register-swap-instrument) and [averaged update](../science/quantum_prediction.md#exact-averaged-memory-update); bridge [quantum mechanism](WATROUS_BRIDGE.md#quantum-mechanism).
+- **Source pointers:** Watrous [§2.3.2, Eqs.2.255–2.262][w-instruments]; project [physical instrument](../science/quantum_prediction.md#a-physical-retained-register-swap-instrument) and [averaged update](../science/quantum_prediction.md#exact-averaged-memory-update); bridge [quantum mechanism](WATROUS_BRIDGE.md#quantum-mechanism); bridge [SWAP before a distributed prediction](WATROUS_BRIDGE.md#distributed-qutrit-prediction).
 
 <a id="m25"></a>
 ### M25 — Overlap dynamics and the quantum tracking advantage
@@ -248,7 +248,7 @@ Dependencies refer only to earlier milestones. Each record identifies a scientif
 ### M27 — The optimal dimension-times-refresh frontier
 
 - **Central question:** What law emerges when both learner classes have matching upper and lower bounds?
-- **Understanding target:** The optimal advantages satisfy $`\beta_C=\Theta(q/(1+rd))`$ and $`\beta_Q=\Theta(q)`$, uniformly for $`d\ge2`$ and $`0<r<1`$. Their advantage ratio is $`\Theta(1+rd)`$. At fixed refresh probability and $`d=2^n`$, the classical advantage is exponentially small in $`n`$ even over arbitrarily long deployment.
+- **Understanding target:** The optimal advantages satisfy $`\beta_C=\Theta(q/(1+rd))`$ and $`\beta_Q=\Theta(q)`$, uniformly for $`d\ge2`$ and $`0\lt r\lt 1`$. Their advantage ratio is $`\Theta(1+rd)`$. At fixed refresh probability and $`d=2^n`$, the classical advantage is exponentially small in $`n`$ even over arbitrarily long deployment.
 - **Dependencies and story role:** [M19](#m19), [M22](#m22), [M25](#m25), [M26](#m26). This assembles the principal theorem from the two mechanism-specific arguments.
 - **Conceptual connection:** The separation concerns excess accuracy above chance, not a ratio of total success probabilities or an automatic runtime speedup.
 - **Source pointers:** Watrous [§3.1.1][w-discrimination] for the operational accuracy measure; project [matching law](../science/model.md#4-matching-prediction-law) and [parameter regimes](../science/interpretation.md#3-three-parameter-regimes); bridge [reading the frontier](WATROUS_BRIDGE.md#reading-the-frontier).
@@ -278,7 +278,7 @@ Dependencies refer only to earlier milestones. Each record identifies a scientif
 - **Understanding target:** At $`r=1`$ both advantages vanish; at $`r=0`$ sparse informationally complete sampling lets classical prediction approach the known-state optimum. For intermediate rates, the matching law concerns expected causal accuracy on native quantum specimens, with unlimited classical records, one sufficient coherent register, accounted source preparation, and the stated logical-noise assumptions.
 - **Dependencies and story role:** [M23](#m23), [M26](#m26), [M27](#m27), [M28](#m28), [M29](#m29). This combines the mechanisms into the complete physical interpretation and its domain of validity.
 - **Conceptual connection:** A stationary observed process can have a changing latent state, and an unlimited archive need not replace a short-lived quantum reference.
-- **Source pointers:** Watrous [§2.1.2][w-states] and [§3.1.1][w-discrimination] for state and decision semantics; project [endpoints](../science/model.md#6-endpoints-and-interpretation), [resource accounting](../science/interpretation.md#4-resources-that-are-charged), and [scope](../science/interpretation.md#5-scope-of-the-source-and-noise-models); bridge [complete frontier interpretation](WATROUS_BRIDGE.md#reading-the-frontier).
+- **Source pointers:** Watrous [§2.1.2][w-states] and [§3.1.1][w-discrimination] for state and decision semantics; project [endpoints](../science/model.md#6-endpoints-and-interpretation), [resource accounting](../science/interpretation.md#4-resources-that-are-charged), and [scope](../science/interpretation.md#5-scope-of-the-source-and-noise-models); bridge [complete frontier interpretation](WATROUS_BRIDGE.md#reading-the-frontier); project [three-round memory separation with one Bell pair](../science/assisted_qutrit_prediction.md).
 
 [watrous]: https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf
 [w-operators]: https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf#page=16
