@@ -82,9 +82,11 @@ $`(\Lambda I-B)/w`$ are positive. The Schur complement sign
 is the sign of the polynomial
 
 ```math
-p=(\ell+(22z+16b)(z+b))(\ell-8(z+b))(\ell+16(z+b))
- -1089z(z+b)^2(\ell+16(z+b))
- -576b(z+b)^2(\ell-8(z+b)).
+\begin{aligned}
+p={}&(\ell+(22z+16b)(z+b))(\ell-8(z+b))(\ell+16(z+b))\\
+ &{}-1089z(z+b)^2(\ell+16(z+b))\\
+ &{}-576b(z+b)^2(\ell-8(z+b)).
+\end{aligned}
 ```
 
 The constant coefficient in $`b`$ is nonnegative because
@@ -116,8 +118,5 @@ The third row is positive by the negative discriminant of its
 quadratic part, and the remaining rows have positive coefficients.
 Hence $`p\ge0`$. The Schur complement proves the stated
 affine majorant, including endpoints by continuity.
-
-The [symbolic verifier](fixed_age_exact.py) checks the coefficient comparisons,
-positivity bounds and equality using exact arithmetic.
 
 The [symbolic certificate](../verification/assisted_qutrit/fixed_age_exact.py) checks the radical coefficient comparisons and the attaining seed.
